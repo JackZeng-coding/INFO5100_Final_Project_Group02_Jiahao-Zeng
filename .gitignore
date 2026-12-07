@@ -22,7 +22,12 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
-/JavaApplication12/nbproject/private/
 nbproject/private/
 build/
 dist/
+
+# macOS system files
+.DS_Store
+
+# Keep library jars (java-faker and its dependencies) so the TA can build the project
+!**/lib/*.jar
