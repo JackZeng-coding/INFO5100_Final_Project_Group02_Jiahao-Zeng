@@ -5,7 +5,7 @@
 package business.organization;
 
 import business.role.Role;
-import java.util.List;
+import java.util.ArrayList;
 /**
  *
  * @author jiahao zeng
@@ -22,7 +22,9 @@ public class ProductionOrganization extends Organization {
     }
 
     @Override
-    public List<Role.RoleType> getSupportedRoles() {
-        return List.of(Role.RoleType.PRODUCTION_PLANNER);
+    public ArrayList<Role.RoleType> getSupportedRoles() {
+        ArrayList<Role.RoleType> roles = new ArrayList<>();
+        roles.add(Role.RoleType.PRODUCTION_PLANNER);
+        return roles;
     }
 }

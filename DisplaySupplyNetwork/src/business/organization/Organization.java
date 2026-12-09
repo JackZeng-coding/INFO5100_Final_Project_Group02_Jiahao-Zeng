@@ -7,7 +7,7 @@ package business.organization;
 import business.useraccount.UserAccountDirectory;
 import business.person.PersonDirectory;
 import business.role.Role;
-import java.util.List;
+import java.util.ArrayList;
 
 /**
  *
@@ -61,7 +61,7 @@ public abstract class Organization {
     /**
      * Each subclass says which roles can work in it.
      */
-    public abstract List<Role.RoleType> getSupportedRoles();
+    public abstract ArrayList<Role.RoleType> getSupportedRoles();
 
     public boolean supportsRole(Role.RoleType roleType) {
         return roleType != null && getSupportedRoles().contains(roleType);

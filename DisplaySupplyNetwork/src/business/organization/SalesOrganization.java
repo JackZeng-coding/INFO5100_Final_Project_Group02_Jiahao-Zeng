@@ -5,7 +5,7 @@
 package business.organization;
 
 import business.role.Role;
-import java.util.List;
+import java.util.ArrayList;
 /**
  *
  * @author jiahaozeng
@@ -22,7 +22,10 @@ public class SalesOrganization extends Organization {
     }
 
     @Override
-    public List<Role.RoleType> getSupportedRoles() {
-        return List.of(Role.RoleType.SALES_REPRESENTATIVE, Role.RoleType.SALES_MANAGER);
+    public ArrayList<Role.RoleType> getSupportedRoles() {
+        ArrayList<Role.RoleType> roles = new ArrayList<>();
+        roles.add(Role.RoleType.SALES_REPRESENTATIVE);
+        roles.add(Role.RoleType.SALES_MANAGER);
+        return roles;
     }
 }
