@@ -2,8 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package business;
+package business.organization;
 
+import business.useraccount.UserAccountDirectory;
+import business.person.PersonDirectory;
+import business.role.Role;
 import java.util.List;
 
 /**

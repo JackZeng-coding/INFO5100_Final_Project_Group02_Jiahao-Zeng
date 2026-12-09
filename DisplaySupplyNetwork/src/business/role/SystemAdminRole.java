@@ -2,16 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package business;
+package business.role;
 
 /**
  *
  * @author jiahao zeng
  */
-public class EnterpriseAdminRole extends Role {
+public class SystemAdminRole extends Role {
 
     @Override
     public RoleType getRoleType() {
-        return RoleType.ENTERPRISE_ADMIN;
+        return RoleType.SYSTEM_ADMIN;
     }
 }
