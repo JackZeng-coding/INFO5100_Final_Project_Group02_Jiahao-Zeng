@@ -1,0 +1,92 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package business;
+
+import java.util.List;
+
+/**
+ *
+ * @author jiahao zeng 
+ * Abstract parent of every organization (department) inside an enterprise.
+ * Each organization has its own people, its own user accounts,
+ * and a fixed list of roles it supports.
+ */
+public abstract class Organization {
+
+    public enum OrganizationType {
+        SALES("Sales"),
+        LOGISTICS("Logistics"),
+        PRODUCTION("Production");
+
+        private final String displayName;
+
+        OrganizationType(String displayName) {
+            this.displayName = displayName;
+        }
+
+        public String getDisplayName() {
+            return displayName;
+        }
+
+        @Override
+        public String toString() {
+            return displayName;
+        }
+    }
+
+    private static int counter = 1;
+
+    private final String organizationId;
+    private String name;
+    private final PersonDirectory personDirectory;
+    private final UserAccountDirectory userAccountDirectory;
+
+    public Organization(String name) {
+        this.organizationId = String.format("ORG%03d", counter++);
+        this.name = name;
+        this.personDirectory = new PersonDirectory();
+        this.userAccountDirectory = new UserAccountDirectory();
+    }
+
+    /**
+     * Each subclass says which type it is.
+     */
+    public abstract OrganizationType getOrganizationType();
+
+    /**
+     * Each subclass says which roles can work in it.
+     */
+    public abstract List<Role.RoleType> getSupportedRoles();
+
+    public boolean supportsRole(Role.RoleType roleType) {
+        return roleType != null && getSupportedRoles().contains(roleType);
+    }
+
+    // ----- Getters / Setters -----
+    public String getOrganizationId() {
+        return organizationId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public PersonDirectory getPersonDirectory() {
+        return personDirectory;
+    }
+
+    public UserAccountDirectory getUserAccountDirectory() {
+        return userAccountDirectory;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+}
