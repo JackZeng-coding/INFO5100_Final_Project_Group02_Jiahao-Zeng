@@ -5,9 +5,10 @@
 package business;
 
 /**
- * @author jiahao zeng
- * A real person in the ecosystem (e.g. a salesperson, a warehouse staff member).
- * Holds personal info only; login and permissions live in UserAccount and Role.
+ * @author jiahao zeng 
+ * A real person in the ecosystem (e.g. a salesperson, a
+ * warehouse staff member). Holds personal info only; login and permissions live
+ * in UserAccount and Role.
  */
 public class Person {
 
