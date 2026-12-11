@@ -4,17 +4,24 @@
  */
 package business.role;
 
+import business.EcoSystem;
+import business.enterprise.Enterprise;
+import business.organization.Organization;
+import business.useraccount.UserAccount;
+import javax.swing.JPanel;
+import userinterface.PlaceholderJPanel;
+
 /**
  *
- * @author jiahao zeng
+ * @author jiahao zeng 
  * Abstract parent of every role in the ecosystem. A Role
  * says WHAT a user account is allowed to do (which work area it opens).
  */
 public abstract class Role {
 
     /**
-     * The fixed list of role types in this system. 
-     * 4 business roles + 2 admin roles.
+     * The fixed list of role types in this system. 4 business roles + 2 admin
+     * roles.
      */
     public enum RoleType {
         SYSTEM_ADMIN("System Admin"),
@@ -41,6 +48,41 @@ public abstract class Role {
     }
 
     public abstract RoleType getRoleType();
+
+    /**
+     * Builds the work area panel for this role. MainJFrame calls it after
+     * login, without knowing which role it is (polymorphism). Default: a
+     * placeholder panel. Each role subclass will override this when its real
+     * work area is ready.
+     *
+     * @param userProcessContainer the CardLayout panel in MainJFrame (for
+     * moving between screens)
+     * @param account the logged-in account
+     * @param organization the account's organization (null for admins)
+     * @param enterprise the account's enterprise (null for the system admin)
+     * @param system the root object of the whole system
+     */
+    public JPanel createWorkArea(JPanel userProcessContainer, UserAccount account,
+            Organization organization, Enterprise enterprise, EcoSystem system) {
+        String name = account.getUsername();
+        if (account.getPerson() != null) {
+            name = account.getPerson().getFullName();
+        }
+        String enterpriseName = "-";
+        if (enterprise != null) {
+            enterpriseName = enterprise.getName();
+        }
+        String organizationName = "-";
+        if (organization != null) {
+            organizationName = organization.getName();
+        }
+        String message = "<html><center>Welcome, " + name + "<br><br>"
+                + "Role: " + getRoleType().getDisplayName() + "<br>"
+                + "Enterprise: " + enterpriseName + "<br>"
+                + "Organization: " + organizationName + "<br><br>"
+                + "(Work area under construction)</center></html>";
+        return new PlaceholderJPanel(message);
+    }
 
     @Override
     public String toString() {
