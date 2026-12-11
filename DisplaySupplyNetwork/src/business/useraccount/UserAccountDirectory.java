@@ -6,6 +6,7 @@ package business.useraccount;
 
 import business.person.Person;
 import business.role.Role;
+import business.util.Validator;
 import java.util.ArrayList;
 
 /**
@@ -26,11 +27,15 @@ public class UserAccountDirectory {
     }
 
     /**
-     * Creates and stores a new account. Returns null if the username is already
-     * used in this directory.
+     * Creates and stores a new account. Returns null (nothing is created) if:
+     * the username is not a strong username, the password is not a strong password,
+     * the role is null, or the username is already used in this directory.
      */
     public UserAccount createUserAccount(String username, String password, Person person, Role role) {
-        if (findByUsername(username) != null) {
+        if (!Validator.isValidUsername(username) || !Validator.isStrongPassword(password, username)) {
+            return null;
+        }
+        if (role == null || findByUsername(username) != null) {
             return null;
         }
         UserAccount account = new UserAccount(username, password, person, role);

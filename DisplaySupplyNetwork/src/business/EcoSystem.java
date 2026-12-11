@@ -8,14 +8,16 @@ import business.enterprise.Enterprise;
 import business.network.Network;
 import business.organization.Organization;
 import business.person.PersonDirectory;
+import business.useraccount.UserAccount;
 import business.useraccount.UserAccountDirectory;
 import java.util.ArrayList;
 
 /**
  *
- * @author jiahao zeng
+ * @author jiahao zeng 
  * Root object of the whole system. Everything (networks,
  * enterprises, organizations, accounts) can be reached from here. It also holds
+ * the System Admin's own people and accounts.
  */
 public class EcoSystem {
 
@@ -79,6 +81,83 @@ public class EcoSystem {
             }
         }
         return true;
+    }
+
+    // ----- Login -----
+    /**
+     * Login for the whole system. Looks in every account directory (same order
+     * as isUsernameAvailable) and returns the account whose username AND
+     * password match, or null if there is none.
+     */
+    public UserAccount authenticateUser(String username, String password) {
+        if (username == null || password == null) {
+            return null;
+        }
+        // 1. System admin accounts
+        UserAccount account = userAccountDirectory.authenticateUser(username, password);
+        if (account != null) {
+            return account;
+        }
+        // 2. Walk down: network -> enterprise -> organization
+        for (Network network : networkList) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                account = enterprise.getUserAccountDirectory().authenticateUser(username, password);
+                if (account != null) {
+                    return account;
+                }
+                for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                    account = organization.getUserAccountDirectory().authenticateUser(username, password);
+                    if (account != null) {
+                        return account;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Which enterprise does this account belong to? Enterprise admins are in
+     * the enterprise's own directory, staff are in one of its organizations.
+     * System admins: null.
+     */
+    public Enterprise findEnterpriseOf(UserAccount account) {
+        if (account == null) {
+            return null;
+        }
+        for (Network network : networkList) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                if (enterprise.getUserAccountDirectory().getUserAccountList().contains(account)) {
+                    return enterprise;
+                }
+                for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                    if (organization.getUserAccountDirectory().getUserAccountList().contains(account)) {
+                        return enterprise;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Which organization does this account belong to? Only staff accounts have
+     * one. System and enterprise admins: null.
+     */
+    public Organization findOrganizationOf(UserAccount account) {
+        if (account == null) {
+            return null;
+        }
+        for (Network network : networkList) {
+            for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+                for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                    if (organization.getUserAccountDirectory().getUserAccountList().contains(account)) {
+                        return organization;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
     // ----- Getters -----
