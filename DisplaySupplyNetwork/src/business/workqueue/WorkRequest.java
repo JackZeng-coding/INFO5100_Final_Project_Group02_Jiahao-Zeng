@@ -13,6 +13,7 @@ import java.util.ArrayList;
  * role may make them.
  */
 public abstract class WorkRequest {
+
     /**
      * All statuses used by the 3 request types:
      * Price Approval:  Pending -> Approved / Rejected

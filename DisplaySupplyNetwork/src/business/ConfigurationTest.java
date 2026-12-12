@@ -17,6 +17,7 @@ import business.workqueue.WorkRequest;
 import java.util.ArrayList;
 
 /**
+ *
  * @author jiahao zeng
  * Test cases for the configuration module: builds the system with
  * ConfigureASystem and checks that the model behaves correctly.
