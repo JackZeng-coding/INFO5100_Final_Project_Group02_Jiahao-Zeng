@@ -122,7 +122,7 @@ public class ManageOrganizationsJPanel extends javax.swing.JPanel {
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
-        lblTitle.setText("Manage Organization");
+        lblTitle.setText("Manage Organizations");
 
         tblOrganizations.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -172,7 +172,7 @@ public class ManageOrganizationsJPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(239, 239, 239)
                 .addComponent(lblTitle)
-                .addContainerGap(245, Short.MAX_VALUE))
+                .addContainerGap(232, Short.MAX_VALUE))
             .addGroup(layout.createSequentialGroup()
                 .addGap(36, 36, 36)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
