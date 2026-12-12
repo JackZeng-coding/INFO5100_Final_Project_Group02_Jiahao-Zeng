@@ -4,7 +4,12 @@
  */
 package business.network;
 
+import business.enterprise.Enterprise;
 import business.enterprise.EnterpriseDirectory;
+import business.enterprise.ManufacturerEnterprise;
+import business.product.Product;
+import business.workqueue.WorkQueue;
+import java.util.ArrayList;
 
 /**
  *
@@ -18,11 +23,13 @@ public class Network {
     private final String networkId;
     private String name;
     private final EnterpriseDirectory enterpriseDirectory;
+    private final WorkQueue workQueue;   // purchase orders between enterprises
 
     public Network(String name) {
         this.networkId = String.format("NET%03d", counter++);
         this.name = name;
         this.enterpriseDirectory = new EnterpriseDirectory();
+        this.workQueue = new WorkQueue();
     }
 
     public String getNetworkId() {
@@ -39,6 +46,25 @@ public class Network {
 
     public EnterpriseDirectory getEnterpriseDirectory() {
         return enterpriseDirectory;
+    }
+
+    public WorkQueue getWorkQueue() {
+        return workQueue;
+    }
+
+    /**
+     * Every product of every manufacturer in this network. Only a
+     * ManufacturerEnterprise has products, so the others are skipped.
+     */
+    public ArrayList<Product> getAllProducts() {
+        ArrayList<Product> products = new ArrayList<>();
+        for (Enterprise enterprise : enterpriseDirectory.getEnterpriseList()) {
+            if (enterprise instanceof ManufacturerEnterprise) {
+                ManufacturerEnterprise manufacturer = (ManufacturerEnterprise) enterprise;
+                products.addAll(manufacturer.getProductList());
+            }
+        }
+        return products;
     }
 
     @Override

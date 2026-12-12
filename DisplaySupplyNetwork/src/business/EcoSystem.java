@@ -141,6 +141,22 @@ public class EcoSystem {
     }
 
     /**
+     * Which network is this enterprise in? Returns null if it is in none.
+     * The work areas use it to reach the network's purchase orders.
+     */
+    public Network findNetworkOf(Enterprise enterprise) {
+        if (enterprise == null) {
+            return null;
+        }
+        for (Network network : networkList) {
+            if (network.getEnterpriseDirectory().getEnterpriseList().contains(enterprise)) {
+                return network;
+            }
+        }
+        return null;
+    }
+
+    /**
      * Which organization does this account belong to? Only staff accounts have
      * one. System and enterprise admins: null.
      */

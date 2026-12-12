@@ -6,6 +6,7 @@ package business.useraccount;
 
 import business.person.Person;
 import business.role.Role;
+import business.workqueue.WorkQueue;
 
 /**
  *
@@ -22,6 +23,7 @@ public class UserAccount {
     private String password;
     private Person person;
     private Role role;
+    private final WorkQueue workQueue;   // requests this account has sent
 
     public UserAccount(String username, String password, Person person, Role role) {
         this.accountId = String.format("U%04d", counter++);
@@ -29,6 +31,7 @@ public class UserAccount {
         this.password = password;
         this.person = person;
         this.role = role;
+        this.workQueue = new WorkQueue();
     }
 
     /**
@@ -54,6 +57,10 @@ public class UserAccount {
 
     public Role getRole() {
         return role;
+    }
+
+    public WorkQueue getWorkQueue() {
+        return workQueue;
     }
 
     // ----- Setters (used by admin CRUD) -----

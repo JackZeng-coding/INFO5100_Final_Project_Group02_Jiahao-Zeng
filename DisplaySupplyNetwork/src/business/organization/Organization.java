@@ -7,6 +7,7 @@ package business.organization;
 import business.useraccount.UserAccountDirectory;
 import business.person.PersonDirectory;
 import business.role.Role;
+import business.workqueue.WorkQueue;
 import java.util.ArrayList;
 
 /**
@@ -45,12 +46,14 @@ public abstract class Organization {
     private String name;
     private final PersonDirectory personDirectory;
     private final UserAccountDirectory userAccountDirectory;
+    private final WorkQueue workQueue;   // requests this organization must handle
 
     public Organization(String name) {
         this.organizationId = String.format("ORG%03d", counter++);
         this.name = name;
         this.personDirectory = new PersonDirectory();
         this.userAccountDirectory = new UserAccountDirectory();
+        this.workQueue = new WorkQueue();
     }
 
     /**
@@ -86,6 +89,10 @@ public abstract class Organization {
 
     public UserAccountDirectory getUserAccountDirectory() {
         return userAccountDirectory;
+    }
+
+    public WorkQueue getWorkQueue() {
+        return workQueue;
     }
 
     @Override
