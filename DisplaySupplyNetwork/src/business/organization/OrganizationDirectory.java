@@ -24,7 +24,8 @@ public class OrganizationDirectory {
     }
 
     /**
-     * Creates the right subclass for the given type. Returns null if type is null.
+     * Creates the right subclass for the given type. Returns null if type is
+     * null.
      */
     public Organization createOrganization(Organization.OrganizationType type, String name) {
         if (type == null) {
@@ -67,6 +68,22 @@ public class OrganizationDirectory {
     public Organization findByType(Organization.OrganizationType type) {
         for (Organization organization : organizationList) {
             if (organization.getOrganizationType() == type) {
+                return organization;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Finds an organization by name (case-insensitive). Returns null if not
+     * found.
+     */
+    public Organization findByName(String name) {
+        if (name == null) {
+            return null;
+        }
+        for (Organization organization : organizationList) {
+            if (name.trim().equalsIgnoreCase(organization.getName())) {
                 return organization;
             }
         }

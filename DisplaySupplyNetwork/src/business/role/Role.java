@@ -13,7 +13,7 @@ import userinterface.PlaceholderJPanel;
 
 /**
  *
- * @author jiahao zeng 
+ * @author jiahao zeng
  * Abstract parent of every role in the ecosystem. A Role
  * says WHAT a user account is allowed to do (which work area it opens).
  */
@@ -48,6 +48,33 @@ public abstract class Role {
     }
 
     public abstract RoleType getRoleType();
+
+    /**
+     * Creates the right Role subclass for a role type, the same idea as
+     * createOrganization() in OrganizationDirectory. Returns null if type is
+     * null.
+     */
+    public static Role createRole(RoleType type) {
+        if (type == null) {
+            return null;
+        }
+        switch (type) {
+            case SYSTEM_ADMIN:
+                return new SystemAdminRole();
+            case ENTERPRISE_ADMIN:
+                return new EnterpriseAdminRole();
+            case SALES_REPRESENTATIVE:
+                return new SalesRepresentativeRole();
+            case SALES_MANAGER:
+                return new SalesManagerRole();
+            case WAREHOUSE_STAFF:
+                return new WarehouseStaffRole();
+            case PRODUCTION_PLANNER:
+                return new ProductionPlannerRole();
+            default:
+                return null;
+        }
+    }
 
     /**
      * Builds the work area panel for this role. MainJFrame calls it after
