@@ -5,7 +5,7 @@
 package business.util;
 
 /**
- * @author jiahao zeng
+ * @author jiahao zeng 
  * Input validation rules used by the whole system. All
  * methods are static: call them as Validator.isValidEmail(...), no object
  * needed. No regular expressions: every rule is checked with a loop over the
@@ -19,6 +19,11 @@ public class Validator {
     public static final int PASSWORD_MAX_LENGTH = 30;
     public static final int AGE_MIN = 18;
     public static final int AGE_MAX = 70;
+
+    // Work request fields
+    public static final int QUANTITY_MAX = 100000;
+    public static final double PRICE_MAX = 100000;
+    public static final int NOTE_MAX_LENGTH = 200;
 
     // Shown to the user when a rule is broken
     public static final String USERNAME_RULE
@@ -204,6 +209,43 @@ public class Validator {
             return PASSWORD_RULE;
         }
         return null;
+    }
+
+    /**
+     * Converts text from a text field to a double (e.g. a price). Returns -1 if
+     * the text is empty or not a number, so the caller can show an error.
+     */
+    public static double parseDouble(String text) {
+        if (text == null) {
+            return -1;
+        }
+        try {
+            return Double.parseDouble(text.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /**
+     * Order quantity: a whole number from 1 to 100,000.
+     */
+    public static boolean isValidQuantity(int quantity) {
+        return quantity >= 1 && quantity <= QUANTITY_MAX;
+    }
+
+    /**
+     * Unit price in USD: more than 0 and at most 100,000.
+     */
+    public static boolean isValidPrice(double price) {
+        return price > 0 && price <= PRICE_MAX;
+    }
+
+    /**
+     * Optional text such as a note: may be empty, but at most maxLength
+     * characters.
+     */
+    public static boolean isValidOptionalText(String text, int maxLength) {
+        return text == null || text.trim().length() <= maxLength;
     }
 
     // ----- helpers -----
