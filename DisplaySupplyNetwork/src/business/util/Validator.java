@@ -5,7 +5,7 @@
 package business.util;
 
 /**
- * @author jiahao zeng 
+ * @author jiahao zeng
  * Input validation rules used by the whole system. All
  * methods are static: call them as Validator.isValidEmail(...), no object
  * needed. No regular expressions: every rule is checked with a loop over the
@@ -162,6 +162,48 @@ public class Validator {
         } catch (NumberFormatException e) {
             return -1;
         }
+    }
+
+    /**
+     * Free text such as a company name: not blank, at most maxLength
+     * characters.
+     */
+    public static boolean isValidText(String text, int maxLength) {
+        return text != null && !text.trim().isEmpty() && text.trim().length() <= maxLength;
+    }
+
+    /**
+     * Checks all person fields of a form at once. Returns the first error
+     * message, or null if everything is valid.
+     */
+    public static String checkPerson(String firstName, String lastName, String email, String ageText) {
+        if (!isValidName(firstName)) {
+            return "First name: letters, spaces, '-' or apostrophe only (1-50 characters).";
+        }
+        if (!isValidName(lastName)) {
+            return "Last name: letters, spaces, '-' or apostrophe only (1-50 characters).";
+        }
+        if (!isValidEmail(email)) {
+            return "Please enter a valid email, e.g. name@example.com.";
+        }
+        if (!isValidAge(parseInteger(ageText))) {
+            return "Age must be a whole number between " + AGE_MIN + " and " + AGE_MAX + ".";
+        }
+        return null;
+    }
+
+    /**
+     * Checks a new username and password (format only, not uniqueness). Returns
+     * the rule that is broken, or null if both are valid.
+     */
+    public static String checkCredentials(String username, String password) {
+        if (!isValidUsername(username)) {
+            return USERNAME_RULE;
+        }
+        if (!isStrongPassword(password, username)) {
+            return PASSWORD_RULE;
+        }
+        return null;
     }
 
     // ----- helpers -----

@@ -58,6 +58,22 @@ public class EnterpriseDirectory {
         return null;
     }
 
+        /**
+     * Finds an enterprise by name (case-insensitive). Returns null if not found.
+     */
+    public Enterprise findByName(String name) {
+        if (name == null) {
+            return null;
+        }
+        for (Enterprise enterprise : enterpriseList) {
+            if (name.trim().equalsIgnoreCase(enterprise.getName())) {
+                return enterprise;
+            }
+        }
+        return null;
+    }
+
+    
     public boolean removeEnterprise(Enterprise enterprise) {
         return enterpriseList.remove(enterprise);
     }
