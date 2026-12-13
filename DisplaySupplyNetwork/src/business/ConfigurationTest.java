@@ -7,9 +7,11 @@ package business;
 import business.enterprise.Enterprise;
 import business.network.Network;
 import business.organization.Organization;
+import business.person.Person;
 import business.product.Product;
 import business.role.Role;
 import business.useraccount.UserAccount;
+import business.util.Validator;
 import business.workqueue.PriceApprovalRequest;
 import business.workqueue.PurchaseOrderRequest;
 import business.workqueue.ShipmentRequest;
@@ -18,10 +20,10 @@ import java.util.ArrayList;
 
 /**
  *
- * @author jiahao zeng
- * Test cases for the configuration module: builds the system with
- * ConfigureASystem and checks that the model behaves correctly.
- * Run it on its own: right-click this file -> Run File (Shift + F6).
+ * @author jiahao zeng 
+ * Test cases for the configuration module: builds the
+ * system with ConfigureASystem and checks that the model behaves correctly. Run
+ * it on its own: right-click this file -> Run File (Shift + F6).
  */
 public class ConfigurationTest {
 
@@ -150,9 +152,83 @@ public class ConfigurationTest {
         check("sender's queue keeps what was sent", jack.getWorkQueue().getWorkRequestList().contains(quote)
                 && jack.getWorkQueue().getWorkRequestList().contains(shipment));
         check("findById finds a request", network.getWorkQueue().findById(order.getRequestId()) == order);
-        check("sample data: one PO waiting to be received",
-                network.getWorkQueue().countByStatus(WorkRequest.Status.SHIPPED) == 1);
+        check("sample data: at least one PO waiting to be received",
+                network.getWorkQueue().countByStatus(WorkRequest.Status.SHIPPED) >= 1);
 
+        // ----- 8. Faker demo data -----
+        System.out.println("--- Faker demo data ---");
+        int staffCount = 0;
+        boolean peopleValid = true;
+        for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+            for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                for (UserAccount account : organization.getUserAccountDirectory().getUserAccountList()) {
+                    staffCount++;
+                    Person person = account.getPerson();
+                    if (person == null || !Validator.isValidUsername(account.getUsername())
+                            || Validator.checkPerson(person.getFirstName(), person.getLastName(),
+                                    person.getEmail(), String.valueOf(person.getAge())) != null) {
+                        peopleValid = false;
+                    }
+                }
+            }
+        }
+        check("Faker added employees (more than the 4 demo staff)", staffCount > 4);
+        check("every employee passes the same validation as the forms", peopleValid);
+        // Index 2 = the first Faker sales rep (0 = jack.smith, 1 = david.jones)
+        check("generated staff can log in with the demo password", system.authenticateUser(
+                sales.getUserAccountDirectory().getUserAccountList().get(2).getUsername(), pw) != null);
+
+        ArrayList<WorkRequest.Status> quoteStatuses = new ArrayList<>();
+        boolean requestsValid = true;
+        for (WorkRequest request : sales.getWorkQueue().getWorkRequestList()) {
+            PriceApprovalRequest q = (PriceApprovalRequest) request;
+            if (!quoteStatuses.contains(q.getStatus())) {
+                quoteStatuses.add(q.getStatus());
+            }
+            if (!Validator.isValidText(q.getCustomerName(), 60) || !Validator.isValidQuantity(q.getQuantity())
+                    || !Validator.isValidPrice(q.getQuotedPrice()) || q.getQuotedPrice() >= q.getListPrice()) {
+                requestsValid = false;
+            }
+        }
+        ArrayList<WorkRequest.Status> shipmentStatuses = new ArrayList<>();
+        for (WorkRequest request : logistics.getWorkQueue().getWorkRequestList()) {
+            ShipmentRequest s = (ShipmentRequest) request;
+            if (!shipmentStatuses.contains(s.getStatus())) {
+                shipmentStatuses.add(s.getStatus());
+            }
+            if (!Validator.isValidText(s.getCustomerName(), 60) || !Validator.isValidQuantity(s.getQuantity())
+                    || !Validator.isValidText(s.getDeliveryAddress(), 120)) {
+                requestsValid = false;
+            }
+        }
+        ArrayList<WorkRequest.Status> orderStatuses = new ArrayList<>();
+        for (WorkRequest request : network.getWorkQueue().getWorkRequestList()) {
+            PurchaseOrderRequest o = (PurchaseOrderRequest) request;
+            if (!orderStatuses.contains(o.getStatus())) {
+                orderStatuses.add(o.getStatus());
+            }
+            if (!Validator.isValidQuantity(o.getQuantity()) || o.getBuyer() != importer || o.getSupplier() != manufacturer) {
+                requestsValid = false;
+            }
+        }
+        check("price approvals: Pending, Approved and Rejected all present", quoteStatuses.size() == 3);
+        check("shipments: Pending, Picking and Shipped all present", shipmentStatuses.size() == 3);
+        check("purchase orders: at least 4 different statuses", orderStatuses.size() >= 4);
+        check("every generated request passes the same validation as the forms", requestsValid);
+
+        // Same seed -> same data: build a second system and compare customer names
+        EcoSystem second = ConfigureASystem.configure();
+        Organization secondSales = second.findOrganizationOf(second.authenticateUser("jack.smith", pw));
+        // "- 1": the test above added one extra quote to the first system
+        boolean sameData = secondSales.getWorkQueue().getWorkRequestList().size() == sales.getWorkQueue().getWorkRequestList().size() - 1;
+        for (int i = 0; sameData && i < secondSales.getWorkQueue().getWorkRequestList().size(); i++) {
+            PriceApprovalRequest a = (PriceApprovalRequest) sales.getWorkQueue().getWorkRequestList().get(i);
+            PriceApprovalRequest b = (PriceApprovalRequest) secondSales.getWorkQueue().getWorkRequestList().get(i);
+            if (!a.getCustomerName().equals(b.getCustomerName())) {
+                sameData = false;
+            }
+        }
+        check("fixed seed: a second run generates the same data", sameData);
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
     }

@@ -26,8 +26,8 @@ import business.workqueue.ShipmentRequest;
  * @author jiahao zeng
  * Configuration module: builds the starting data of the system.
  * It creates the fixed structure, one demo account per role, the
- * manufacturer's products and a few sample work requests.
- * (Faker-generated data will be added in a later step.)
+ * manufacturer's products and a few sample work requests, then lets
+ * FakerDataGenerator add more employees and work requests.
  * All company names, products and prices are fictional.
  */
 public class ConfigureASystem {
@@ -118,6 +118,10 @@ public class ConfigureASystem {
         po2.startProduction(weiAccount);
         po2.ship(weiAccount, "Sea freight, ETA 2027-01-05");   // waiting for the US warehouse to receive it
 
+        
+        // ----- Faker-generated demo data: extra employees and work requests -----
+        new FakerDataGenerator(system).generate(network, importer, sales, logistics, production);
+        
         return system;
     }
 }
