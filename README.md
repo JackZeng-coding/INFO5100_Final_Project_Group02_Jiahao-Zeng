@@ -209,7 +209,7 @@ The design follows the Ecosystem model from the course (Module 10). The business
 | File | Content |
 |---|---|
 | `INFO5100_Final_Proposal_JiahaoZeng.pdf` | Problem, stakeholders, structure, use cases, work requests |
-| `INFO5100_Final_Slides_JiahaoZeng.pptx` | Presentation slides |
+| `INFO5100_Final_Slides_JiahaoZeng.pdf` | Presentation slides |
 | `INFO5100_Final_ComponentDiagram_JiahaoZeng.pdf` | High-level component diagram |
 | `INFO5100_Final_UMLClassDiagram_JiahaoZeng.pdf` | UML class diagram (attributes, methods, relationships) |
 
