@@ -9,6 +9,7 @@ import business.network.Network;
 import business.organization.Organization;
 import business.person.Person;
 import business.product.Product;
+import business.report.NetworkReport;
 import business.role.Role;
 import business.useraccount.UserAccount;
 import business.util.Validator;
@@ -229,6 +230,49 @@ public class ConfigurationTest {
             }
         }
         check("fixed seed: a second run generates the same data", sameData);
+
+        // ----- 9. Reports -----
+        System.out.println("--- Reports ---");
+        NetworkReport report = new NetworkReport(network);
+        int queueTotal = network.getWorkQueue().getWorkRequestList().size();
+        for (Enterprise enterprise : network.getEnterpriseDirectory().getEnterpriseList()) {
+            for (Organization organization : enterprise.getOrganizationDirectory().getOrganizationList()) {
+                queueTotal += organization.getWorkQueue().getWorkRequestList().size();
+            }
+        }
+        check("report counts every request exactly once", report.getRequestCount() == queueTotal);
+        check("open + completed = all requests", report.countOpen() + report.countCompleted() == report.getRequestCount());
+        check("the 3 types add up to all requests", report.countByType(NetworkReport.PRICE_APPROVAL)
+                + report.countByType(NetworkReport.SHIPMENT) + report.countByType(NetworkReport.PURCHASE_ORDER)
+                == report.getRequestCount());
+        int orderStatusTotal = 0;
+        for (WorkRequest.Status status : WorkRequest.Status.values()) {
+            orderStatusTotal += report.countByTypeAndStatus(NetworkReport.PURCHASE_ORDER, status);
+        }
+        check("purchase order statuses add up to all purchase orders",
+                orderStatusTotal == report.countByType(NetworkReport.PURCHASE_ORDER));
+
+        double approvedValue = 0;
+        for (WorkRequest request : sales.getWorkQueue().getWorkRequestList()) {
+            if (request.getStatus() == WorkRequest.Status.APPROVED) {
+                approvedValue += ((PriceApprovalRequest) request).getTotalAmount();
+            }
+        }
+        check("approved quote value matches a sum over the Sales queue",
+                Math.abs(report.getApprovedQuoteValue() - approvedValue) < 0.001);
+        int quotesByReps = 0;
+        for (UserAccount rep : report.getSalesReps()) {
+            quotesByReps += report.countQuotesBy(rep);
+        }
+        check("quotes per sales rep add up to all quotes",
+                quotesByReps == report.countByType(NetworkReport.PRICE_APPROVAL));
+        check("approval rate is between 0 and 100", report.getApprovalRate() >= 0 && report.getApprovalRate() <= 100);
+
+        NetworkReport empty = new NetworkReport(null);
+        check("report for no network is all zero (no crash, no division by zero)",
+                empty.getRequestCount() == 0 && empty.getApprovalRate() == 0
+                && empty.getShipmentCompletionRate() == 0 && empty.getAverageApprovedDiscount() == 0);
+
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
     }

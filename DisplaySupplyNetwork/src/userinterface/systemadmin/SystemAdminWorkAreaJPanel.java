@@ -37,7 +37,8 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
 
         lblTitle = new javax.swing.JLabel();
         btnManageEnterprises = new javax.swing.JButton();
-        btnManageEnterpriseAdmins = new javax.swing.JButton();
+        btnReports = new javax.swing.JButton();
+        btnManageEnterpriseAdmins1 = new javax.swing.JButton();
 
         lblTitle.setFont(new java.awt.Font("Helvetica Neue", 1, 24)); // NOI18N
         lblTitle.setText("System Admin Work Area");
@@ -46,9 +47,13 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
         btnManageEnterprises.setText("Manage Enterprises");
         btnManageEnterprises.addActionListener(this::btnManageEnterprisesActionPerformed);
 
-        btnManageEnterpriseAdmins.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
-        btnManageEnterpriseAdmins.setText("Manage Enterprise Admins");
-        btnManageEnterpriseAdmins.addActionListener(this::btnManageEnterpriseAdminsActionPerformed);
+        btnReports.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        btnReports.setText("Network Reports");
+        btnReports.addActionListener(this::btnReportsActionPerformed);
+
+        btnManageEnterpriseAdmins1.setFont(new java.awt.Font("Helvetica Neue", 0, 14)); // NOI18N
+        btnManageEnterpriseAdmins1.setText("Manage Enterprise Admins");
+        btnManageEnterpriseAdmins1.addActionListener(this::btnManageEnterpriseAdmins1ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -56,25 +61,27 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(40, 40, 40)
-                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(btnManageEnterprises, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(btnManageEnterpriseAdmins, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnManageEnterpriseAdmins1, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 800, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnManageEnterprises, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnReports, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(104, 104, 104)
-                .addComponent(btnManageEnterprises, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(156, 156, 156)
-                .addComponent(btnManageEnterpriseAdmins, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(40, 40, 40)
+                        .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(104, 104, 104)
+                        .addComponent(btnManageEnterprises, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addComponent(btnManageEnterpriseAdmins1, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnReports, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -86,18 +93,23 @@ public class SystemAdminWorkAreaJPanel extends javax.swing.JPanel {
         layout.next(userProcessContainer);
     }//GEN-LAST:event_btnManageEnterprisesActionPerformed
 
-    private void btnManageEnterpriseAdminsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageEnterpriseAdminsActionPerformed
+    private void btnReportsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportsActionPerformed
         // TODO add your handling code here:
-        ManageEnterpriseAdminsJPanel panel = new ManageEnterpriseAdminsJPanel(userProcessContainer, system);
-        userProcessContainer.add("ManageEnterpriseAdminsJPanel", panel);
+        NetworkReportJPanel panel = new NetworkReportJPanel(userProcessContainer, system);
+        userProcessContainer.add("NetworkReportJPanel", panel);
         CardLayout layout = (CardLayout) userProcessContainer.getLayout();
         layout.next(userProcessContainer);
-    }//GEN-LAST:event_btnManageEnterpriseAdminsActionPerformed
+    }//GEN-LAST:event_btnReportsActionPerformed
+
+    private void btnManageEnterpriseAdmins1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnManageEnterpriseAdmins1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnManageEnterpriseAdmins1ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnManageEnterpriseAdmins;
+    private javax.swing.JButton btnManageEnterpriseAdmins1;
     private javax.swing.JButton btnManageEnterprises;
+    private javax.swing.JButton btnReports;
     private javax.swing.JLabel lblTitle;
     // End of variables declaration//GEN-END:variables
 }
