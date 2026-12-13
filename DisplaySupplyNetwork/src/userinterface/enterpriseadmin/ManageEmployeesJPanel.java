@@ -191,13 +191,13 @@ public class ManageEmployeesJPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblEmployees);
         if (tblEmployees.getColumnModel().getColumnCount() > 0) {
-            tblEmployees.getColumnModel().getColumn(0).setPreferredWidth(110);
-            tblEmployees.getColumnModel().getColumn(1).setPreferredWidth(80);
-            tblEmployees.getColumnModel().getColumn(2).setPreferredWidth(120);
-            tblEmployees.getColumnModel().getColumn(3).setPreferredWidth(180);
-            tblEmployees.getColumnModel().getColumn(4).setPreferredWidth(45);
-            tblEmployees.getColumnModel().getColumn(5).setPreferredWidth(160);
-            tblEmployees.getColumnModel().getColumn(6).setPreferredWidth(161);
+            tblEmployees.getColumnModel().getColumn(0).setPreferredWidth(112);
+            tblEmployees.getColumnModel().getColumn(1).setPreferredWidth(78);
+            tblEmployees.getColumnModel().getColumn(2).setPreferredWidth(136);
+            tblEmployees.getColumnModel().getColumn(3).setPreferredWidth(210);
+            tblEmployees.getColumnModel().getColumn(4).setPreferredWidth(42);
+            tblEmployees.getColumnModel().getColumn(5).setPreferredWidth(120);
+            tblEmployees.getColumnModel().getColumn(6).setPreferredWidth(152);
         }
 
         lblOrganization.setText("Organization:");

@@ -171,15 +171,15 @@ public class ReviewPriceApprovalsJPanel extends javax.swing.JPanel {
         jScrollPane1.setViewportView(tblRequests);
         if (tblRequests.getColumnModel().getColumnCount() > 0) {
             tblRequests.getColumnModel().getColumn(0).setPreferredWidth(76);
-            tblRequests.getColumnModel().getColumn(1).setPreferredWidth(90);
-            tblRequests.getColumnModel().getColumn(2).setPreferredWidth(160);
+            tblRequests.getColumnModel().getColumn(1).setPreferredWidth(104);
+            tblRequests.getColumnModel().getColumn(2).setPreferredWidth(164);
             tblRequests.getColumnModel().getColumn(3).setPreferredWidth(70);
-            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(45);
-            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(76);
-            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(84);
+            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(40);
+            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(70);
+            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(88);
             tblRequests.getColumnModel().getColumn(7).setPreferredWidth(66);
             tblRequests.getColumnModel().getColumn(8).setPreferredWidth(80);
-            tblRequests.getColumnModel().getColumn(9).setPreferredWidth(109);
+            tblRequests.getColumnModel().getColumn(9).setPreferredWidth(92);
         }
 
         lblNote.setText("jLabel2");

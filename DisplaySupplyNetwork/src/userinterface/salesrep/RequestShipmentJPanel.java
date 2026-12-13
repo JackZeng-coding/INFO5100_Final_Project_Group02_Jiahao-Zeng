@@ -156,13 +156,13 @@ public class RequestShipmentJPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblRequests);
         if (tblRequests.getColumnModel().getColumnCount() > 0) {
-            tblRequests.getColumnModel().getColumn(0).setPreferredWidth(76);
+            tblRequests.getColumnModel().getColumn(0).setPreferredWidth(74);
             tblRequests.getColumnModel().getColumn(1).setPreferredWidth(160);
-            tblRequests.getColumnModel().getColumn(2).setPreferredWidth(76);
-            tblRequests.getColumnModel().getColumn(3).setPreferredWidth(50);
-            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(260);
-            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(84);
-            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(150);
+            tblRequests.getColumnModel().getColumn(2).setPreferredWidth(70);
+            tblRequests.getColumnModel().getColumn(3).setPreferredWidth(40);
+            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(290);
+            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(80);
+            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(136);
         }
 
         lblProduct.setText("Product:");

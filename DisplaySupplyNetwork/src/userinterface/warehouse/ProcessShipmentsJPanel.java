@@ -148,14 +148,14 @@ public class ProcessShipmentsJPanel extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblRequests);
         if (tblRequests.getColumnModel().getColumnCount() > 0) {
-            tblRequests.getColumnModel().getColumn(0).setPreferredWidth(76);
-            tblRequests.getColumnModel().getColumn(1).setPreferredWidth(80);
+            tblRequests.getColumnModel().getColumn(0).setPreferredWidth(74);
+            tblRequests.getColumnModel().getColumn(1).setPreferredWidth(97);
             tblRequests.getColumnModel().getColumn(2).setPreferredWidth(150);
-            tblRequests.getColumnModel().getColumn(3).setPreferredWidth(70);
-            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(40);
-            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(250);
-            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(75);
-            tblRequests.getColumnModel().getColumn(7).setPreferredWidth(115);
+            tblRequests.getColumnModel().getColumn(3).setPreferredWidth(68);
+            tblRequests.getColumnModel().getColumn(4).setPreferredWidth(35);
+            tblRequests.getColumnModel().getColumn(5).setPreferredWidth(262);
+            tblRequests.getColumnModel().getColumn(6).setPreferredWidth(58);
+            tblRequests.getColumnModel().getColumn(7).setPreferredWidth(106);
         }
 
         lblNote.setText("Select a request to see the note from Sales.");

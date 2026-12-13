@@ -153,7 +153,7 @@ public class ManageEnterprisesJPanel extends javax.swing.JPanel {
 
             },
             new String [] {
-                "Name", "Enterprise ID", "Type", "Country", "Network", "Organizations"
+                "Name", "Enterprise ID", "Type", "Country", "Network", "Orgs"
             }
         ) {
             boolean[] canEdit = new boolean [] {
@@ -173,10 +173,10 @@ public class ManageEnterprisesJPanel extends javax.swing.JPanel {
         if (tblEnterprises.getColumnModel().getColumnCount() > 0) {
             tblEnterprises.getColumnModel().getColumn(0).setPreferredWidth(252);
             tblEnterprises.getColumnModel().getColumn(1).setPreferredWidth(88);
-            tblEnterprises.getColumnModel().getColumn(2).setPreferredWidth(150);
-            tblEnterprises.getColumnModel().getColumn(3).setPreferredWidth(86);
-            tblEnterprises.getColumnModel().getColumn(4).setPreferredWidth(190);
-            tblEnterprises.getColumnModel().getColumn(5).setPreferredWidth(90);
+            tblEnterprises.getColumnModel().getColumn(2).setPreferredWidth(152);
+            tblEnterprises.getColumnModel().getColumn(3).setPreferredWidth(88);
+            tblEnterprises.getColumnModel().getColumn(4).setPreferredWidth(210);
+            tblEnterprises.getColumnModel().getColumn(5).setPreferredWidth(60);
         }
 
         lblNetwork.setText("Network:");
